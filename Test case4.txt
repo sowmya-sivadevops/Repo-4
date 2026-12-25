@@ -1,0 +1,89 @@
+Test case4: Testing a pairing with 2 flight legs in a Duty period and 2 flight legs are deadhead
+
+Pairing with 2flight legs in a Duty period and 2 legs are modified as a DH leg
+
+
+CMPMP                        MODIFY PAIRING               PAGE 1 OF 1 VLAI0148 
+PAIRING NO E5000D CL P DATE 161126   FROM 021126 THRU 171126 FREQ 12      N:    
+   POS/QTY CA01                                                        LOWTM: Y 
+F     REST/   FERRY/     RSS:      DPT   ARR   US OV A      DTY/ TAIL#/         
+N SEQ DT FLT# DH  EQ    ORG  DST   BREF  DBRF  HC PO U FLTM APAY LAYO GUAR TOTL 
+  010 16 0006 D   739   EWR  IAD . 0600  0720          0120                     
+  020 16 0003 D   37X   IAD  AUA   0815  1340          0425                     
+  030    DP01                      0530  1410 REN           0740 2340           
+  040 17 0009     37X   AUA  EWR   1450  1851          0501                     
+  050    DP02                      1350  1906          0501 0616           0501 
+  060                                                                           
+  070                                                                           
+  080                                                                           
+  090                                                                           
+  100                                                                           
+  110                                                                           
+  120                                                                           
+                                                                                
+                                                                                
+      PAIRING TOTALS     TAFB  3736   PAYDHD  0545     0501                1046 
+                                                                                
+ 001 TRANSACTION COMPLETE                                                       
+                                                                                
+NXT TRANS:          1-5-PGS 6-COM 9-CRW 17-CONT 18-BYPS 19-O/C 11/11/26 09:13:26
+
+When tried to assign the pairing thru MS it triggered “A54 – Error”
+
+CMMSU    U444443         NOV26   
+                                               
+ DT CDE SCHED  START END BLKT PAYT TBPOS DT CDE SCHED  START END BLKT PAYT TBPOS
+ 30     LSR    0001 2400      0000 RE1CA 15     C12    1200 2400      0000 RE1CA
+ 31     LSR    0001 2400      0000 RE1CA 16     C12    0001 0200      0000 RE1CA
+ 01     LSR    0001 2400      0000 RE1CA 16 721 E5000D 0530                RE5CA
+ 02     LSR    0001 0600      0000 RE1CA 17      *          1906 0501 1046 RE5CA
+ 03     VHDO   0001 2400           RE1CA 18     LSR    0001 2400      0000 RE1CA
+ 04     VHDO   0001 2359           RE1CA 19     LSR    0001 2400      0000 RE1CA
+ 05     LSR    0001 2400      0000 RE1CA 20     LSR    0001 2400      0000 RE1CA
+ 06     LSR    0001 2400      0000 RE1CA 21     LSR    0001 2400      0000 RE1CA
+ 07     LSR    0001 2400      0000 RE1CA 22     LSR    0001 0600      0000 RE1CA
+ 08     LSR    0001 0600      0000 RE1CA 23     VHDO   0001 2400           RE1CA
+ 09     VHDO   0001 2400           RE1CA 24     VHDO   0001 2400           RE1CA
+ 10     VHDO   0001 2400           RE1CA 25     HDO    0001 2400           RE1CA
+ 11     VHDO   0001 2400           RE1CA 26     HDO    0001 2400           RE1CA
+ 12     LSR    0001 2400      0000 RE1CA 27     HDO    0001 2400           RE1CA
+ 13     LSR    0001 0600      0000 RE1CA 28     HDO    0001 2400           RE1CA
+ 14                                RE1CA 29     TF0    0616 0955      0000 RE1CA
+ MTDBK PRJBK WAIVE  PBC  F+NF   PTC  ZONE   FNF+- TOTFNF        N:   UPDATE    ?
+         501              1254                     1254        NXT EMP?         
+ C25 3+<MDO RSV        30   673 QUAL EXP W  16         C31 CONTR 24/168 LSR  18 
+ C31 CONTR 24/168 RSA  19   D80 WARN TTL F&NF<MIN                               
+ NEXT TRANSACTION:                                    VLAI0148 11/11/26 09:14:15
+
+Picked up the pairing thru CMRPWP and no error triggered
+
+CMRPWP                   RESERVE PILOT PICK UP WINDOW                 VLAI0148 
+                                                                                
+                                                                                
+  EMPNO:  U444443                                                               
+                                                                                
+                                       PAIRING TO BE PICKED UP                  
+                                       NUMBER     DATE     POS                  
+                                                                                
+                                       E5000D     161126   CA01                 
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                          LINE VALUE    GUAR                    
+                                             01546      06857                   
+                                                                                
+ 001 TRANSACTION COMPLETE                                                       
+                                                                                
+  NEXT TRANSACTION:                                            11/11/26 09:15:17 
+ 
+
+Client Expectation: Answer on: During testing, we observed that Test Scenario 4 (where both flight legs in the pairing are DH flights) does not trigger the A54 – U389765S RAP+FDP error.
+
+Could you please confirm the expected system behaviour for this scenario? Specifically, should the A54 error be triggered when both flight legs in the pairing are DH flights and the pilot does not have the required minimum 10 hours of rest after the Short Call? *****YES, we should also trigger the A54 here in CMRPWP.*****
+
